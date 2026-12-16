@@ -63,11 +63,11 @@ def pollard(n):
             k = 0
             while k < r and g == 1:
                 ys = y
-                for _ in range(min(256, r - k)):
+                for _ in range(min(128, r - k)):
                     y = (y * y + c) % n
                     q = q * (x - y) % n
                 g = gcd(q, n)
-                k += 256
+                k += 128
             r <<= 1
         if g == n:
             g = 1
